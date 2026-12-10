@@ -1,0 +1,21 @@
+EXP = 2
+
+universe = vanilla
+container_image = docker://docker.io/jimenago14/jaxtronomy-env:v1
+
+executable = wrapper.sh
+arguments = $(coadd_id)
+
+transfer_input_files = osdf:///ospool/ap41/data/jimenago14/Segmentation/Output_running$(EXP)/$(coadd_id).fits, osdf:///ospool/ap41/data/jimenago14/packages_jobs/lenstronomy_env2.tar.gz, Lenstronomy_modeling.py
+transfer_output_remaps = "output_$(coadd_id).tar.gz = osdf:///ospool/ap41/data/jimenago14/Traditional_modeling/output_$(coadd_id).tar.gz"
+
+output = condor_files/$(coadd_id).out
+log = log_model_tile.log
+error = condor_files/$(coadd_id).err
+
+request_cpus = 1
+request_memory = 30GB
+request_disk = 3.5GB
+#memory 52 GB, 60
+
+queue coadd_id from input_job.txt
